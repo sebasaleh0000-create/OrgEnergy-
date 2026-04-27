@@ -1,0 +1,121 @@
+
+body {
+  margin: 0;
+  font-family: "Tajawal", Arial;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: #0f172a;
+}
+
+/* الهيدر */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.navbar {
+    background-color: #f5f5f5;
+    padding: 20px;
+    text-align: right;
+    border-bottom: 3px solid #F39C12; /* البرتقالي */
+}
+
+.navbar a {
+    text-decoration: none;
+    margin-left: 25px;
+    color: #0B4F9C; /* الأزرق */
+    font-size: 22px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #5DAA2F; /* الأخضر */
+}
+.logo {
+  width: 60px;
+}
+
+
+
+.title {
+  font-size: 22px;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* الصفحة الرئيسية */
+.hero {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.subtitle {
+  color: #475569;
+  margin: 10px 0 20px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(45deg, #16a34a, #2563eb);
+  color: white;
+  cursor: pointer;
+}
+
+/* الكروت */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 18px;
+  max-width: 800px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* التطبيق */
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  background: #f1f5f9;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: linear-gradient(45deg, #16a34a, #2563eb);
+  border: none;
+  color: white;
+  border-radius: 12px;
+}
+
+/* الشات */
+.msg {
+  padding: 10px;
+  margin: 10px;
+  border-radius: 12px;
+  max-width: 80%;
+}
+
+.user {
+  background: #2563eb;
+  color: white;
+  margin-left: auto;
+}
+
+.ai {
+  background: #e2e8f0;
+}

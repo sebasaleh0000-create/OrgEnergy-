@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>OrgEnergy AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: "Tajawal", Arial;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  color: #0f172a;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.title {
+  font-size: 22px;
+  color: #16a34a;
+  font-weight: bold;
+}
+/* الناف بار */
+.navbar {
+  background-color: #f5f5f5;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 4px solid #F39C12;
+}
+
+.navbar a {
+  text-decoration: none;
+  margin: 0 15px;
+  color: #0B4F9C;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  color: #5DAA2F;
+}
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(45deg, #16a34a, #2563eb);
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 16px;
+  max-width: 800px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* ===== Chat ===== */
+.container {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+#chat {
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.msg {
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 10px;
+}
+
+.user {
+  background: #2563eb;
+  color: white;
+  text-align: right;
+}
+
+.ai {
+  background: #e5e7eb;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+/* الفوتر */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #0b3c5d;
+  color: white;
+  margin-top: 50px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="title">OrgEnergy AI ⚡</div><img src="ChatGPT Image 24 أبريل 2026، 01_50_45 م.png" class="logo">
+</div>
+<!-- الناف بار -->
+<nav class="navbar">
+  <a href="login.html">تسجيل الدخول</a>
+  <a href="index.html">الخدمات</a>
+  <a href="contact.html">تواصل معنا</a>
+</nav>
+
+<!-- Hero -->
+<div class="hero" id="home">
+  <h1>نظام إدارة الطاقة التنظيمية</h1>
+  <p>تحليل ذكي لإنتاجية الموظفين وتحسين الأداء داخل المؤسسات</p>
+  <button onclick="openChat()">ابدأ الآن</button>
+</div>
+
+<!-- Info -->
+<div id="info">
+
+  <div class="card">
+    <h2>📌 ما هو OrgEnergy؟</h2>
+    <p>
+      نظام ذكي يهدف إلى قياس الطاقة التنظيمية داخل بيئات العمل من خلال تحليل
+      الحماس، التركيز، والإنتاجية بهدف تحسين الأداء المؤسسي.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🚨 المشكلة</h2>
+    <p>
+      تعاني المؤسسات من صعوبة قياس مستوى طاقة الموظفين بشكل دقيق، مما يؤدي إلى انخفاض الإنتاجية
+      وعدم اكتشاف الإرهاق مبكرًا.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 الأهداف</h2>
+    <ul>
+      <li>تحليل الطاقة التنظيمية للموظفين</li>
+      <li>رفع كفاءة الأداء المؤسسي</li>
+      <li>تحسين توزيع المهام</li>
+      <li>دعم بيئة عمل صحية</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- Chat -->
+<div class="container" id="chatBox" style="display:none;">
+
+  <div class="card">
+    <h3>💬 المساعد الذكي</h3>
+
+    <p id="serverStatus">Chat runs through a secure local server.</p>
+
+    <div id="chat"></div>
+
+    <input id="msg" placeholder="اكتب سؤالك...">
+
+    <button onclick="sendMessage()">إرسال</button>
+
+  </div>
+
+</div>
+
+<script>
+function openChat() {
+  document.getElementById("home").style.display = "none";
+  document.getElementById("info").style.display = "none";
+  document.getElementById("chatBox").style.display = "block";
+}
+
+function sendMessage() {
+  let msg = document.getElementById("msg").value;
+  let chat = document.getElementById("chat");
+
+  if (!msg.trim()) return;
+
+  // رسالة المستخدم
+  chat.innerHTML += `<div class="msg user">👤 ${msg}</div>`;
+
+  // رد AI تجريبي (عشان يشتغل فورًا)
+  let reply = "";
+
+  if (msg.includes("طاقة")) {
+    reply = "💡 الطاقة التنظيمية هي مستوى الحماس والتركيز داخل بيئة العمل.";
+  } 
+  else if (msg.includes("تحسين")) {
+    reply = "📈 لتحسين الأداء: وزّع المهام حسب مستوى الطاقة.";
+  } 
+  else {
+    reply = "🤖 تم استلام رسالتك، وسيتم تحليلها داخل النظام.";
+  }
+
+  chat.innerHTML += `<div class="msg ai">${reply}</div>`;
+
+  document.getElementById("msg").value = "";
+}
+</script>
+
+<script src="script.js"></script>
+<!-- الفوتر -->
+<footer>
+  <p>© 2026 OrgEnergy - جميع الحقوق محفوظة</p>
+</footer>
+</body>
+</html>
